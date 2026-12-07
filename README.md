@@ -1,0 +1,83 @@
+# ESP32-C3 GNSS NTP Server
+
+本仓库存放 GNSS/NTP 服务器的嘉立创EDA（EasyEDA Pro）工程、接线参考图和引脚清单。
+
+> 注意：工程名中的 `new_project_2026-12-04...` / `new_project_2026-12-07...` 是嘉立创EDA 自动生成的名称，不代表主控型号。当前主要工程中的主控为 **ESP32-S3-WROOM-1-N8R2**，外接 W5500、ATGM336H GNSS 与 DS3231 RTC。
+
+## 目录结构
+
+```
+.
+├─ eda/
+│  ├─ new_project_2026-12-07_16-14-42/   # 新工程（A1 图纸，60 个元件，从零绘制）
+│  ├─ new_project_2026-12-04_09-45-10/   # 旧工程（历史版本，含 NTP_SCH / NTP_PCB）
+│  └─ gnss_ntp_server/                   # 早期 GNSS NTP Server 工程
+├─ gnss_reference_hand.html              # 已确认的接线参考图（浏览器打开）
+├─ pins_current_project.txt              # 从新工程读取的元件引脚清单
+└─ README.md
+```
+
+## 当前主要工程
+
+目录：`eda/new_project_2026-12-07_16-14-42`
+
+- 格式：嘉立创EDA 专业版 `.eprj3` 文件夹工程
+- 图纸：A1（2300 × 1600 单位）
+- 元件：60 个，位号唯一
+- 主要器件：
+  - U1：ESP32-S3-WROOM-1-N8R2
+  - U2：W5500 以太网模块
+  - U3：ATGM336H-5N-71-0 GNSS
+  - U4：DS3231MZ/V+T RTC
+  - U5：MP1584WN DC-DC
+  - J4：USB Type-C 16P
+  - J1：HR911105A RJ45
+  - J2：SMA 天线座
+- Git 历史内的安全节点：`7eb827f`（GND/V3V3 电源网络已连接、元件齐全）
+
+## 接线参考图
+
+用浏览器打开 [`gnss_reference_hand.html`](gnss_reference_hand.html) 查看。该图为人工核对后的总线走向参考：
+
+- 红色：电源（3V3 / 5V / VBAT）
+- 黑色：GND
+- 橙色：SPI（W5500）
+- 青色：UART（GNSS）
+- 紫色：I2C（RTC）
+- 玫红虚线：RF 50Ω
+
+该 HTML 是**参考图**，不直接等同于 EDA 内部导线。实际 EDA 原理图请在嘉立创EDA 中打开工程查看。
+
+## 引脚清单
+
+[`pins_current_project.txt`](pins_current_project.txt) 是从当前工程通过嘉立创EDA API 读取到的真实引脚列表，包含每个元件的位号与引脚名，可用于人工核对连接关系。
+
+## 如何打开工程
+
+1. 安装嘉立创EDA 专业版
+2. 打开 `.eprj3` 工程文件，例如：
+   `eda/new_project_2026-12-07_16-14-42/new project_2026-12-07_16-14-42.eprj3`
+3. 在左侧工程树中打开 `Schematic1/P1` 查看原理图
+
+## Git 使用建议
+
+每个工程原目录下曾有独立 Git 历史，复制到本仓库时未包含各子目录的 `.git`，以本仓库为统一版本管理入口。
+
+修改原理图或 PCB 前建议先提交快照：
+
+```bash
+git add -A
+git commit -m "snapshot: before wiring changes"
+```
+
+出问题时可用：
+
+```bash
+git checkout -- <file>
+```
+
+## 注意事项
+
+- 嘉立创EDA `.eprj3` 工程是文本文件目录，适合 Git 管理；但EDA 可能在保存时自动重写整个文件，提交前建议查看 diff。
+- PCB 生产 Gerber 包不属于可编辑工程，本仓库主要保存可编辑 `.eprj3` 工程。
+- 接线时请以 EDA 内实际引脚坐标和 `pins_current_project.txt` 为准，不要凭记忆连接。

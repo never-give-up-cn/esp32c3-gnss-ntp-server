@@ -1,0 +1,96 @@
+{
+  "name": "New Project_2026-12-07_16-14-42",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-07 16:14:58",
+  "updated_at": "2026-12-07 16:14:58",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "2a7981005deb0a8c",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "38b9811317e87edf": {
+        "uuid": "38b9811317e87edf",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "fb0ffe23ed8296ef": {
+        "uuid": "fb0ffe23ed8296ef",
+        "name": "Schematic1",
+        "board": "38b9811317e87edf",
+        "source": "",
+        "version": "1796637468573",
+        "updateTime": 1796637468573
+      }
+    },
+    "sheets": {
+      "20b0341a6af72656": {
+        "uuid": "20b0341a6af72656",
+        "title": "P1",
+        "schematic_uuid": "fb0ffe23ed8296ef",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796637468573",
+        "updateTime": 1796637468573
+      }
+    },
+    "pcbs": {
+      "252faa7a9a7c5e13": {
+        "uuid": "252faa7a9a7c5e13",
+        "title": "PCB1",
+        "board": "38b9811317e87edf",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796633095598",
+        "updateTime": 1796633095598
+      }
+    },
+    "panels": {
+      "edaa82925a5c7069": {
+        "uuid": "edaa82925a5c7069",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "2a7981005deb0a8c",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

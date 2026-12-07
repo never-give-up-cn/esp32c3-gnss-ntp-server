@@ -1,0 +1,6 @@
+# 嘉立创EDA 缓存/临时文件
+*.bak
+*.tmp
+*.lock
+.DS_Store
+Thumbs.db
