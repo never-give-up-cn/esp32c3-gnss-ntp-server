@@ -1,4 +1,4 @@
-# ESP32-C3 GNSS NTP Server
+# ESP32-S3 GNSS NTP Server
 
 本仓库存放 GNSS/NTP 服务器的嘉立创EDA（EasyEDA Pro）工程、接线参考图和引脚清单。
 
@@ -24,6 +24,7 @@
 - 格式：嘉立创EDA 专业版 `.eprj3` 文件夹工程
 - 图纸：A1（2300 × 1600 单位）
 - 元件：60 个，位号唯一
+- 连线：223/233 引脚已连接；剩余 10 个为未用扩展 IO 和 RJ45 空脚/NC
 - 主要器件：
   - U1：ESP32-S3-WROOM-1-N8R2
   - U2：W5500 以太网模块
@@ -33,7 +34,12 @@
   - J4：USB Type-C 16P
   - J1：HR911105A RJ45
   - J2：SMA 天线座
-- Git 历史内的安全节点：`7eb827f`（GND/V3V3 电源网络已连接、元件齐全）
+  - J3：4P 排针，定义为 OLED 显示接口（V3V3 / GND / I2C_SCL / I2C_SDA），可接 0.96" SSD1306 OLED
+- Git 历史内的节点：`7eb827f`（GND/V3V3 电源网络已连接）、`b8d8f46`（Source API 完成 29 个网络直角连线）、`6a75ce8`（元件与连线移入 A1 图框）、`fd52ac7`（补齐 RC/信号连线）、`baf745a`（J3 作为 OLED 接口）
+
+## 功能说明
+
+该板实现 GNSS 授时 + NTP 网络时间服务器：ATGM336H 接收卫星时间/PPS 秒脉冲，DS3231 + CR1220 在失锁/掉电时保持时间，ESP32-S3 通过 SPI 控制 W5500 和 RJ45 对外提供 NTP 服务。USB Type-C 供电与通信，MP1584 提供 3.3V。I2C 上的 J3 预留 OLED，用于显示时间、GNSS 状态、IP 和 NTP 客户端数。
 
 ## 接线参考图
 
